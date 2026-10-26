@@ -6,9 +6,9 @@
   "description": "Hermes_Zalo local HTTP bridge — Zalo personal (zca-js) ↔ Hermes Agent",
   "main": "bridge.js",
   "scripts": {
-    "start": "node bridge.js --port 3001",
+    "start": "node bridge.js --port 3009",
     "pair": "node bridge.js --pair-only",
-    "dev": "node bridge.js --port 3001"
+    "dev": "node bridge.js --port 3009"
   },
   "engines": {
     "node": ">=18",

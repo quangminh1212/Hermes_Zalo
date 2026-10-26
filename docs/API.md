@@ -1,6 +1,6 @@
 # Bridge HTTP API — Hermes_Zalo
 
-Base URL: `http://127.0.0.1:3001` (default).  
+Base URL: `http://127.0.0.1:3009` (default).
 **Host filter:** only `localhost` / `127.0.0.1` / `::1`.
 
 ## GET `/health`
@@ -119,7 +119,7 @@ Returns name, type, avatar / participants when available.
 ## CLI
 
 ```bat
-node bridge.js --port 3001 --session "%LOCALAPPDATA%\hermes\zalo\session"
+node bridge.js --port 3009 --session "%LOCALAPPDATA%\hermes\zalo\session"
 node bridge.js --pair-only
 ```
 

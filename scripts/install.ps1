@@ -65,7 +65,7 @@ Ensure-Junction $PluginDst $PluginSrc
 $envFile = Join-Path $Hermes '.env'
 $defaults = @(
   'ZALO_ENABLED=true',
-  'ZALO_BRIDGE_PORT=3001',
+  'ZALO_BRIDGE_PORT=3009',
   'ZALO_ALLOWED_USERS=*',
   'ZALO_ALLOW_ALL_USERS=true',
   'ZALO_FORWARD_SELF_MESSAGES=true',

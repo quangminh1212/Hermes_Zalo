@@ -34,6 +34,6 @@
     "install:bridge": "npm install --prefix bridge",
     "start": "npm start --prefix bridge",
     "pair": "npm run pair --prefix bridge",
-    "bridge": "node bridge/bridge.js --port 3001"
+    "bridge": "node bridge/bridge.js --port 3009"
   }
 }

@@ -2,7 +2,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 HERMES="${HERMES_HOME:-$HOME/.hermes}"
-PORT="${ZALO_BRIDGE_PORT:-3001}"
+PORT="${ZALO_BRIDGE_PORT:-3009}"
 SESSION="${ZALO_SESSION_DIR:-$HERMES/zalo/session}"
 export HERMES_HOME="$HERMES"
 export ZALO_SESSION_DIR="$SESSION"

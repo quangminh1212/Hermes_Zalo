@@ -46,7 +46,7 @@ hermes plugins enable zalo-platform
 cd C:\Dev\Hermes_Zalo\bridge
 set HERMES_HOME=%LOCALAPPDATA%\hermes
 set ZALO_SESSION_DIR=%LOCALAPPDATA%\hermes\zalo\session
-node bridge.js --port 3001
+node bridge.js --port 3009
 ```
 
 Or:
@@ -58,7 +58,7 @@ Or:
 Open:
 
 - `%LOCALAPPDATA%\hermes\zalo\session\qr.png`
-- http://127.0.0.1:3001/qr.png
+- http://127.0.0.1:3009/qr.png
 
 Scan with secondary Zalo. QR expires quickly → `POST /pair` for a fresh one.
 
@@ -79,7 +79,7 @@ Or start bridge alone, then gateway.
 3. Hot-reload:
 
 ```bat
-curl -s -X POST http://127.0.0.1:3001/allowlist -H "Content-Type: application/json" -d "{\"users\":\"UID\",\"allowAll\":false}"
+curl -s -X POST http://127.0.0.1:3009/allowlist -H "Content-Type: application/json" -d "{\"users\":\"UID\",\"allowAll\":false}"
 ```
 
 4. Set `ZALO_ALLOWED_USERS=UID` and `ZALO_ALLOW_ALL_USERS=false` in `.env`

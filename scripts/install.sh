@@ -45,7 +45,7 @@ append_if_missing() {
   fi
 }
 append_if_missing ZALO_ENABLED true
-append_if_missing ZALO_BRIDGE_PORT 3001
+append_if_missing ZALO_BRIDGE_PORT 3009
 append_if_missing ZALO_ALLOWED_USERS '*'
 append_if_missing ZALO_ALLOW_ALL_USERS true
 append_if_missing ZALO_FORWARD_SELF_MESSAGES true

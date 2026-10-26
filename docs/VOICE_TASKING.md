@@ -32,7 +32,7 @@ TTL session: 30 phút không hoạt động thì tự hết.
 ## Luồng text / voice note đơn (không cần /call)
 
 ```
-Bạn (Zalo)  --voice note hoặc text-->  bridge :3001  -->  Hermes gateway
+Bạn (Zalo)  --voice note hoặc text-->  bridge :3009  -->  Hermes gateway
                                               STT (vi) -->  Agent + tools
                                               TTS (tuỳ mode) -->  voice note / text reply
 ```
@@ -90,7 +90,7 @@ Dùng khi bạn **ngồi tại máy** Hermes. Remote phone → dùng voice note 
 
 ```powershell
 # bridge
-Invoke-RestMethod http://127.0.0.1:3001/health
+Invoke-RestMethod http://127.0.0.1:3009/health
 
 # STT local (Hermes venv)
 $py = "$env:LOCALAPPDATA\hermes\hermes-agent\venv\Scripts\python.exe"

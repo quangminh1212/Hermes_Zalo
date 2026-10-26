@@ -16,7 +16,7 @@ requires_env:
     password: false
 optional_env:
   - name: ZALO_BRIDGE_PORT
-    description: "Local bridge HTTP port (default 3001)"
+    description: "Local bridge HTTP port (default 3009)"
     prompt: "Zalo bridge port"
     password: false
   - name: ZALO_ALLOWED_USERS

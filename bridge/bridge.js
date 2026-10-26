@@ -34,10 +34,10 @@ if (args.includes('--help') || args.includes('-h')) {
   console.log(`Hermes_Zalo bridge — local HTTP API for Zalo personal (zca-js)
 
 Usage:
-  node bridge.js [--port 3001] [--session DIR] [--pair-only]
+  node bridge.js [--port 3009] [--session DIR] [--pair-only]
 
 Options:
-  --port N       Listen port (default 3001, or ZALO_BRIDGE_PORT)
+  --port N       Listen port (default 3009, or ZALO_BRIDGE_PORT)
   --session DIR  Session/credentials directory
   --pair-only    QR pair then exit (no HTTP server)
   -h, --help     Show this help
@@ -47,7 +47,7 @@ Endpoints (127.0.0.1 only): GET /health /messages /me /qr  POST /send /pair ...
   process.exit(0);
 }
 
-const PORT = parseInt(getArg('port', process.env.ZALO_BRIDGE_PORT || '3001'), 10);
+const PORT = parseInt(getArg('port', process.env.ZALO_BRIDGE_PORT || '3009'), 10);
 const SESSION_DIR = getArg(
   'session',
   process.env.ZALO_SESSION_DIR ||

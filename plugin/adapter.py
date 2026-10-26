@@ -247,10 +247,10 @@ class ZaloAdapter(BasePlatformAdapter):
         extra = getattr(config, "extra", {}) or {}
         try:
             self._bridge_port = int(
-                os.getenv("ZALO_BRIDGE_PORT") or extra.get("bridge_port") or 3001
+                os.getenv("ZALO_BRIDGE_PORT") or extra.get("bridge_port") or 3009
             )
         except (TypeError, ValueError):
-            self._bridge_port = 3001
+            self._bridge_port = 3009
         self._bridge_process: Optional[subprocess.Popen] = None
         self._http_session = None
         self._poll_task: Optional[asyncio.Task] = None
@@ -823,7 +823,7 @@ def _env_enablement():
         return None
     home = os.getenv("ZALO_HOME_CHANNEL") or ""
     extra = {
-        "bridge_port": os.getenv("ZALO_BRIDGE_PORT", "3001"),
+        "bridge_port": os.getenv("ZALO_BRIDGE_PORT", "3009"),
         "allowed_users": os.getenv("ZALO_ALLOWED_USERS", "*"),
     }
     result = {"extra": extra}
@@ -854,14 +854,14 @@ def interactive_setup() -> None:
         save_env_value("ZALO_ENABLED", "false")
         return
     save_env_value("ZALO_ENABLED", "true")
-    port = prompt("Bridge port", get_env_value("ZALO_BRIDGE_PORT") or "3001")
-    save_env_value("ZALO_BRIDGE_PORT", port or "3001")
+    port = prompt("Bridge port", get_env_value("ZALO_BRIDGE_PORT") or "3009")
+    save_env_value("ZALO_BRIDGE_PORT", port or "3009")
     allow = prompt("Allowed users (* = all)", get_env_value("ZALO_ALLOWED_USERS") or "*")
     save_env_value("ZALO_ALLOWED_USERS", allow or "*")
     save_env_value("ZALO_ALLOW_ALL_USERS", "true" if (allow or "*").strip() == "*" else "false")
     save_env_value("ZALO_FORWARD_SELF_MESSAGES", "true")
     print_info(
-        "Allowlist changes: curl -X POST http://127.0.0.1:3001/allowlist "
+        "Allowlist changes: curl -X POST http://127.0.0.1:3009/allowlist "
         '-H "Content-Type: application/json" -d "{\\"users\\":\\"UID\\"}"  (NO restart)'
     )
     print_info("After gateway start: scan QR at %LOCALAPPDATA%\\hermes\\zalo\\session\\qr.png")
@@ -871,7 +871,7 @@ def interactive_setup() -> None:
 async def _standalone_send(chat_id: str, message: str, **kwargs) -> dict:
     import aiohttp
 
-    port = int(os.getenv("ZALO_BRIDGE_PORT") or 3001)
+    port = int(os.getenv("ZALO_BRIDGE_PORT") or 3009)
     media = kwargs.get("media") or []
     try:
         async with aiohttp.ClientSession() as s:
@@ -1126,7 +1126,7 @@ async def _zalo_quick_reply(gateway, source, chat_id: str, msg: str) -> None:
         import json
         import urllib.request
 
-        port = int(os.getenv("ZALO_BRIDGE_PORT") or "3001")
+        port = int(os.getenv("ZALO_BRIDGE_PORT") or "3009")
         body = json.dumps(
             {"chatId": str(chat_id), "message": msg, "isGroup": False}
         ).encode("utf-8")
@@ -1418,7 +1418,7 @@ def _anti_hang_pre_tool_call(
                     "ANTI-HANG BLOCK: hang-class pattern "
                     f"({pat.pattern}). "
                     "Do NOT restart gateway/bridge, long-sleep, or infinite-loop from chat. "
-                    "Allowlist: POST http://127.0.0.1:3001/allowlist "
+                    "Allowlist: POST http://127.0.0.1:3009/allowlist "
                     '{"users":"UID","allowAll":false}. '
                     "Full restart: user runs desktop gw_relaunch.ps1 only — never this turn. "
                     "Pivot to a short non-restart approach now."
@@ -1505,7 +1505,7 @@ def _pairzalo_pre_dispatch(event=None, gateway=None, **_kwargs):
             import json
             import urllib.request
 
-            port = int(os.getenv("ZALO_BRIDGE_PORT") or "3001")
+            port = int(os.getenv("ZALO_BRIDGE_PORT") or "3009")
             body = json.dumps(
                 {"chatId": str(chat_id), "message": msg, "isGroup": False}
             ).encode("utf-8")
@@ -1553,7 +1553,7 @@ def register(ctx) -> None:
             "CRITICAL anti-hang (plugin pre_tool_call blocks instantly): "
             "(1) NEVER restart gateway / headless_full / force_restart_gw / gw_relaunch / kill bridge.js / "
             "long sleep/timeout loops from this session. "
-            "(2) Allowlist: POST http://127.0.0.1:3001/allowlist JSON only — hot-reload. "
+            "(2) Allowlist: POST http://127.0.0.1:3009/allowlist JSON only — hot-reload. "
             "(3) Prefer short terminals; on block/deny pivot immediately. "
             "(4) No auto-continue after idle timeout — finish with clear status. "
             "Media: MEDIA: paths when possible. "

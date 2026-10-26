@@ -52,7 +52,7 @@ OpenClaw-style **zalouser** pattern: small **Node bridge** + **Hermes platform p
 ## Architecture
 
 ```
-Zalo app  ←→  zca-js  ←→  bridge.js :3001  ←→  Hermes plugin  ←→  Agent
+Zalo app  ←→  zca-js  ←→  bridge.js :3009  ←→  Hermes plugin  ←→  Agent
                               │
                          localhost only
 ```
@@ -117,7 +117,7 @@ cmd /c mklink /J "%LOCALAPPDATA%\hermes\plugins\zalo-platform" "C:\Dev\Hermes_Za
 
 ```env
 ZALO_ENABLED=true
-ZALO_BRIDGE_PORT=3001
+ZALO_BRIDGE_PORT=3009
 ZALO_ALLOWED_USERS=*
 ZALO_ALLOW_ALL_USERS=true
 ZALO_FORWARD_SELF_MESSAGES=true
@@ -137,11 +137,11 @@ Start bridge (or full headless stack):
 cd C:\Dev\Hermes_Zalo\bridge
 set HERMES_HOME=%LOCALAPPDATA%\hermes
 set ZALO_SESSION_DIR=%LOCALAPPDATA%\hermes\zalo\session
-node bridge.js --port 3001
+node bridge.js --port 3009
 ```
 
 - QR file: `%LOCALAPPDATA%\hermes\zalo\session\qr.png`  
-- or http://127.0.0.1:3001/qr.png  
+- or http://127.0.0.1:3009/qr.png
 - Scan with **secondary** Zalo app.
 
 Restart Hermes gateway so the platform attaches. Then DM the paired account.
@@ -149,7 +149,7 @@ Restart Hermes gateway so the platform attaches. Then DM the paired account.
 ### 5) Verify
 
 ```bat
-curl http://127.0.0.1:3001/health
+curl http://127.0.0.1:3009/health
 ```
 
 Expect `"status":"connected"` and `features` including `media`, `allowlist_hot_reload`.
@@ -159,7 +159,7 @@ Expect `"status":"connected"` and `features` including `media`, `allowlist_hot_r
 ## Allowlist (no hang / no restart)
 
 ```bat
-curl -s -X POST http://127.0.0.1:3001/allowlist ^
+curl -s -X POST http://127.0.0.1:3009/allowlist ^
   -H "Content-Type: application/json" ^
   -d "{\"users\":\"YOUR_UID\",\"allowAll\":false}"
 ```
@@ -193,7 +193,7 @@ Full detail: [docs/API.md](docs/API.md) · install notes: [docs/SETUP.md](docs/S
 | Variable | Default | |
 |----------|---------|--|
 | `ZALO_ENABLED` | — | `true` to load plugin |
-| `ZALO_BRIDGE_PORT` | `3001` | HTTP port |
+| `ZALO_BRIDGE_PORT` | `3009` | HTTP port |
 | `ZALO_ALLOWED_USERS` | `*` | UIDs CSV or `*` |
 | `ZALO_ALLOW_ALL_USERS` | — | `true` / `false` |
 | `ZALO_FORWARD_SELF_MESSAGES` | `true` | phone → agent |

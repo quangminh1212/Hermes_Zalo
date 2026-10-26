@@ -8,7 +8,7 @@ $Root = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
 $Hermes = if ($env:HERMES_HOME) { $env:HERMES_HOME } else { Join-Path $env:LOCALAPPDATA 'hermes' }
 $Bridge = Join-Path $Root 'bridge\bridge.js'
 $Session = Join-Path $Hermes 'zalo\session'
-$Port = if ($env:ZALO_BRIDGE_PORT) { $env:ZALO_BRIDGE_PORT } else { '3001' }
+$Port = if ($env:ZALO_BRIDGE_PORT) { $env:ZALO_BRIDGE_PORT } else { '3009' }
 
 New-Item -ItemType Directory -Force -Path $Session | Out-Null
 $env:HERMES_HOME = $Hermes
